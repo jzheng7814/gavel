@@ -1,14 +1,14 @@
 #!/bin/bash
 #
-#SBATCH --job-name=legal_agent
+#SBATCH --job-name=legal_agent_test_run
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=32
 #SBATCH --gres=gpu:a40:4       # Adjust GPU requirements as needed
-#SBATCH --qos=short
-#SBATCH --partition=overcap
+#SBATCH --partition="nlprx-lab"
+#SBATCH --qos="short"
 #SBATCH --output=agent_logs/%x-%j.out
-#SBATCH --exclude=gundam,dendrite,puma,xaea-12,spot,hk47,consu,nestor,dave
+#SBATCH --exclude=gundam,dendrite,puma,xaea-12,spot,hk47,consu,nestor
 
 # Example launch:
 # sbatch --export=ALL,CASE_ID="45696",\
@@ -34,7 +34,8 @@ set -x
 # Environment setup (if you keep a shared `.env` for CUDA paths, etc.)
 # ----------------------------------------------------------------------
 set -o allexport
-source /srv/nlprx-lab/share6/douy/common.env
+source /srv/nlprx-lab/share6/jzheng390/miniconda3/bin/activate gavel-dev
+export HF_HOME=/nethome/jzheng390/flash/hf_cache
 set +o allexport
 
 # ----------------------------------------------------------------------
@@ -70,7 +71,7 @@ fi
 # ----------------------------------------------------------------------
 # Base directories
 # ----------------------------------------------------------------------
-BASE_DIR="/coc/pskynet6/douy/summarization-rl/legal_agents"
+BASE_DIR="/coc/pskynet6/jzheng390/gavel/src/extract_checklist_from_documents/gavel_agent"
 CORPUS_PATH="${BASE_DIR}/data/${data_dir}/${case_id}"
 OUTPUT_DIR="${BASE_DIR}/${output_base_dir}/${model_suffix}/${case_id}/${config_category}/${config_suffix}"
 
