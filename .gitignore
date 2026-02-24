@@ -85,3 +85,8 @@ data/evaluation_orders_documents_checklist/
 
 # Jupyter notebooks in prompts folder
 prompts/**/*.ipynb
+
+# Local run artifacts for gavel_agent experiments
+src/extract_checklist_from_documents/gavel_agent/agent_logs/
+src/extract_checklist_from_documents/gavel_agent/output_min/
+src/extract_checklist_from_documents/gavel_agent/data/
