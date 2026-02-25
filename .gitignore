@@ -90,3 +90,7 @@ prompts/**/*.ipynb
 src/extract_checklist_from_documents/gavel_agent/agent_logs/
 src/extract_checklist_from_documents/gavel_agent/output_min/
 src/extract_checklist_from_documents/gavel_agent/data/
+
+# Controller local artifacts
+src/extract_checklist_from_documents/gavel_agent/controller/HANDOFF.md
+src/extract_checklist_from_documents/gavel_agent/controller/runs/

@@ -8,7 +8,7 @@
 #SBATCH --partition="nlprx-lab"
 #SBATCH --qos="short"
 #SBATCH --output=agent_logs/%x-%j.out
-#SBATCH --exclude=gundam,dendrite,puma,xaea-12,spot,hk47,consu,nestor
+#SBATCH --exclude=gundam,dendrite,puma,xaea-12,spot,hk47,consu,nestor,chappie,spd-13,sonny
 
 # Example launch:
 # sbatch --export=ALL,CASE_ID="45696",\
@@ -34,8 +34,10 @@ set -x
 # Environment setup (if you keep a shared `.env` for CUDA paths, etc.)
 # ----------------------------------------------------------------------
 set -o allexport
-source /srv/nlprx-lab/share6/jzheng390/miniconda3/bin/activate gavel-dev
-export HF_HOME=/nethome/jzheng390/flash/hf_cache
+export HF_HOME=/coc/pskynet6/jzheng390/flash/hf_cache
+export HUGGINGFACE_HUB_CACHE="${HF_HOME}/hub"
+export TRANSFORMERS_CACHE="${HUGGINGFACE_HUB_CACHE}"
+export PATH="/coc/pskynet6/jzheng390/miniconda3/envs/gavel-dev/bin:${PATH}"
 set +o allexport
 
 # ----------------------------------------------------------------------
@@ -80,6 +82,7 @@ OUTPUT_DIR="${BASE_DIR}/${output_base_dir}/${model_suffix}/${case_id}/${config_c
 # ----------------------------------------------------------------------
 mkdir -p "$OUTPUT_DIR"
 mkdir -p "${BASE_DIR}/agent_logs"
+mkdir -p "${HUGGINGFACE_HUB_CACHE}"
 
 # ----------------------------------------------------------------------
 # Build the log file path for the python run (separate from Slurm log)
@@ -140,7 +143,7 @@ cd "$BASE_DIR"
 # ----------------------------------------------------------------------
 # Launch the agent
 # ----------------------------------------------------------------------
-srun python run_agent.py "${CORPUS_PATH}" \
+srun /coc/pskynet6/jzheng390/miniconda3/envs/gavel-dev/bin/python run_agent.py "${CORPUS_PATH}" \
     --model "${model_name}" \
     --checklist-config "${checklist_config}" \
     --max-steps ${max_steps} \
